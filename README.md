@@ -2,6 +2,8 @@
 
 A small e-commerce web application built with React for Web Application Development, Assignment No. 3.
 
+**Live site:** https://simple-shop-flame-ten.vercel.app
+
 ## Features
 
 - Browse eight paper models, search by name and filter by category
