@@ -19,8 +19,8 @@ function CheckoutForm({ onOrder }) {
   };
 
   return (
-    <form className="checkout" onSubmit={handleSubmit}>
-      <h2>Checkout</h2>
+    <form className="checkout-form" onSubmit={handleSubmit}>
+      <h2>Where should we send it?</h2>
       <label>
         Name
         <input name="name" value={form.name} onChange={handleChange} required />
@@ -35,7 +35,7 @@ function CheckoutForm({ onOrder }) {
       </label>
       {formError && <p className="error">{formError}</p>}
       <button type="submit">Place order</button>
-      <p className="muted">This is a demo. No payment is taken.</p>
+      <p>This is a student project. No payment is taken and nothing is sent.</p>
     </form>
   );
 }

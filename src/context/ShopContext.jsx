@@ -1,35 +1,46 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
-const API_URL = "https://dummyjson.com/products?limit=30";
+// A free public API. It gives the value of 1 US dollar in other currencies.
+const API_URL = "https://open.er-api.com/v6/latest/USD";
 
 const ShopContext = createContext();
 
-// Holds the products and the cart so that every page can use them.
+// Holds the cart and the currency so that every page can use them.
 export function ShopProvider({ children }) {
-  const [products, setProducts] = useState([]);
+  const [cart, setCart] = useState([]);
+  const [currency, setCurrency] = useState("USD");
+  const [rates, setRates] = useState({ USD: 1 });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [cart, setCart] = useState([]);
 
-  // Load the products once, when the app starts.
+  // Load the exchange rates once, when the app starts.
   useEffect(() => {
-    const loadProducts = async () => {
+    const loadRates = async () => {
       try {
         const response = await fetch(API_URL);
-        if (!response.ok) {
+        const data = await response.json();
+        if (!response.ok || data.result !== "success") {
           throw new Error("Request failed");
         }
-        const data = await response.json();
-        setProducts(data.products);
+        setRates(data.rates);
       } catch {
-        setError("Could not load the products. Check your internet and refresh the page.");
+        setError("Exchange rates did not load, so prices are in US dollars. Refresh the page to try again.");
       } finally {
         setLoading(false);
       }
     };
 
-    loadProducts();
+    loadRates();
   }, []);
+
+  // Turns a price in dollars into text in the chosen currency.
+  const formatPrice = (dollars) =>
+    new Intl.NumberFormat("en", {
+      style: "currency",
+      currency,
+      maximumFractionDigits: currency === "PKR" ? 0 : 2,
+      minimumFractionDigits: currency === "PKR" ? 0 : 2,
+    }).format(dollars * rates[currency]);
 
   const addToCart = (product) => {
     setCart((items) => {
@@ -47,9 +58,7 @@ export function ShopProvider({ children }) {
   const changeQuantity = (id, amount) => {
     setCart((items) =>
       items
-        .map((item) =>
-          item.id === id ? { ...item, quantity: item.quantity + amount } : item
-        )
+        .map((item) => (item.id === id ? { ...item, quantity: item.quantity + amount } : item))
         .filter((item) => item.quantity > 0)
     );
   };
@@ -61,14 +70,16 @@ export function ShopProvider({ children }) {
   const clearCart = () => setCart([]);
 
   const value = {
-    products,
-    loading,
-    error,
     cart,
     addToCart,
     changeQuantity,
     removeFromCart,
     clearCart,
+    currency,
+    setCurrency,
+    formatPrice,
+    loading,
+    error,
   };
 
   return <ShopContext.Provider value={value}>{children}</ShopContext.Provider>;

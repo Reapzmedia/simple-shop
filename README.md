@@ -1,14 +1,14 @@
-# Simple Shop
+# Crease: paper model shop
 
 A small e-commerce web application built with React for Web Application Development, Assignment No. 3.
 
 ## Features
 
-- Browse products loaded from a public API
-- Search by name and filter by category
-- View the details of a product
-- Add to cart, change quantities, remove items and see the total
-- Checkout form (demo only, no payment is taken)
+- Browse eight paper models, search by name and filter by category
+- Turn each model around or take it apart, piece by piece
+- Prices in USD, PKR, EUR or GBP using live exchange rates
+- Cart with quantities, a remove button and a total
+- Checkout form (student project, no payment is taken)
 - Loading, error and empty messages
 - Responsive layout for phones and computers
 
@@ -16,9 +16,9 @@ A small e-commerce web application built with React for Web Application Developm
 
 - React and Vite
 - React Router for the pages
-- Context API for the products and the cart
-- Plain CSS
-- [DummyJSON](https://dummyjson.com/docs/products) as the product API
+- Context API for the cart, currency and exchange rates
+- Plain CSS and SVG
+- [ExchangeRate-API](https://www.exchangerate-api.com/docs/free) as the public API (no key needed)
 
 ## Run it on your computer
 
@@ -37,17 +37,18 @@ To make a production build, run `npm run build`.
 
 | Address | Page |
 | --- | --- |
-| `/` | Product list with search and category filter |
-| `/product/:id` | Product details |
-| `/cart` | Cart and checkout form |
+| `/` | Home with all the models |
+| `/product/:id` | One model with its details |
+| `/checkout` | Cart and checkout form |
 
 ## Folder structure
 
 ```
 src/
-  components/   Navbar, ProductCard, CartItem, CheckoutForm
-  context/      ShopContext (products and cart)
-  pages/        Home, ProductDetails, Cart
+  components/   Navbar, ProductCard, PaperModel, ModelViewer, CartItem, CheckoutForm...
+  context/      ShopContext (cart, currency and exchange rates)
+  data/         products.js (the models) and shapes.js (their 3D shapes)
+  pages/        Home, Product, Checkout
   App.jsx       Routes
   main.jsx      Starts the app
 ```
